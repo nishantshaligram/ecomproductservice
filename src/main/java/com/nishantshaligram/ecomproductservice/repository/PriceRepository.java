@@ -8,6 +8,6 @@ import org.springframework.stereotype.Repository;
 import com.nishantshaligram.ecomproductservice.model.Price;
 
 @Repository
-public interface PriceRepository extends JpaRepository<UUID, Price> {
+public interface PriceRepository extends JpaRepository<Price, UUID> {
 
 }

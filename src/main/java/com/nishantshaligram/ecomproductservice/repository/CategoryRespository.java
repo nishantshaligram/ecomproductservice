@@ -8,6 +8,6 @@ import org.springframework.stereotype.Repository;
 import com.nishantshaligram.ecomproductservice.model.Category;
 
 @Repository
-public interface CategoryRespository extends JpaRepository<UUID, Category> {
+public interface CategoryRespository extends JpaRepository<Category, UUID> {
 
 }
