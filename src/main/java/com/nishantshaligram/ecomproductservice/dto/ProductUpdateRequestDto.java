@@ -5,10 +5,10 @@ import lombok.Setter;
 
 @Getter
 @Setter
-public class ProductRequestDto {
+public class ProductUpdateRequestDto {
     private String title;
     private String description;
     private String image;
     private String Category;
-    private double price;
+    private Double price;
 }
