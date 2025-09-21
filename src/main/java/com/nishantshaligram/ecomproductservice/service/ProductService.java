@@ -12,8 +12,8 @@ import com.nishantshaligram.ecomproductservice.dto.ProductResponseDto;
 
 public interface ProductService {
     public ProductResponseDto createProduct(ProductCreateRequestDto productCreateRequestDto);
-    public ProductResponseDto getProduct( @PathVariable("id") UUID id );
-    public ProductResponseDto updateProduct( @PathVariable("id") UUID id, ProductUpdateRequestDto productUpdateRequestDto );
-    public void deleteProduct(@PathVariable("id") UUID id);
-    public Page<ProductResponseDto> getAllProducts( Pageable pageable );
+    public ProductResponseDto getProduct(UUID id);
+    public ProductResponseDto updateProduct(UUID id, ProductUpdateRequestDto productUpdateRequestDto);
+    public void deleteProduct(UUID id);
+    public Page<ProductResponseDto> getAllProducts(Pageable pageable);
 }
