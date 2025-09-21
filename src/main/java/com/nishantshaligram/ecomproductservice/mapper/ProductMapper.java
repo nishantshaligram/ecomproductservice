@@ -3,24 +3,51 @@ package com.nishantshaligram.ecomproductservice.mapper;
 import com.nishantshaligram.ecomproductservice.model.Category;
 import com.nishantshaligram.ecomproductservice.model.Price;
 import com.nishantshaligram.ecomproductservice.model.Product;
-import com.nishantshaligram.ecomproductservice.dto.ProductRequestDto;
+import com.nishantshaligram.ecomproductservice.dto.ProductCreateRequestDto;
 import com.nishantshaligram.ecomproductservice.dto.ProductResponseDto;
+import com.nishantshaligram.ecomproductservice.dto.ProductUpdateRequestDto;
 
 public class ProductMapper {
 
-    public static Product ProductRequestDtoToProduct( ProductRequestDto productRequestDto ){
-        Category category = new Category();
-        category.setCategoryName(productRequestDto.getCategory());
-
-        Price price = new Price();
-        price.setAmount(productRequestDto.getPrice());
-
+    public static Product ProductCreateRequestDtoToProduct( ProductCreateRequestDto productRequestDto ){
         Product product = new Product();
         product.setTitle(productRequestDto.getTitle());
         product.setDescription(productRequestDto.getDescription());
         product.setImage(productRequestDto.getImage());
+
+        Category category = new Category();
+        category.setCategoryName(productRequestDto.getCategory());
         product.setCategory(category);
+
+        Price price = new Price();
+        price.setAmount(productRequestDto.getPrice());
         product.setPrice(price);
+        
+        return product;
+    }
+
+    public static Product ProductUpdateRequestDtoToProduct( Product product, ProductUpdateRequestDto productRequestDto ){
+        if( ! productRequestDto.getTitle().isEmpty() ) {
+            product.setTitle(productRequestDto.getTitle());
+        }
+        if( ! productRequestDto.getDescription().isEmpty() ){
+            product.setDescription(productRequestDto.getDescription());
+        }
+        if( ! productRequestDto.getImage().isEmpty() ) {
+            product.setImage(productRequestDto.getImage());
+        }
+
+        if( ! productRequestDto.getCategory().isEmpty() ) {
+            Category category = new Category();
+            category.setCategoryName(productRequestDto.getCategory());
+            product.setCategory(category);
+        }
+        if( productRequestDto.getPrice() > 0.0 ) {
+            Price price = new Price();
+            price.setAmount(productRequestDto.getPrice());
+            product.setPrice(price);
+        }   
+
         return product;
     }
 
