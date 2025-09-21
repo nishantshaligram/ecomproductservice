@@ -53,12 +53,18 @@ public class ProductMapper {
 
     public static ProductResponseDto ProductToProductResponseDto( Product product ){
         ProductResponseDto productResponseDto = new ProductResponseDto();
-        productResponseDto.setId(product.getId().toString());
+        if (product.getId() != null) {
+            productResponseDto.setId(product.getId().toString());
+        }
         productResponseDto.setTitle(product.getTitle());
         productResponseDto.setDescription(product.getDescription());
         productResponseDto.setImage(product.getImage());
-        productResponseDto.setCategory(product.getCategory().getCategoryName());
-        productResponseDto.setPrice(product.getPrice().getAmount());
+        if (product.getCategory() != null) {
+            productResponseDto.setCategory(product.getCategory().getCategoryName());
+        }
+        if (product.getPrice() != null) {
+            productResponseDto.setPrice(product.getPrice().getAmount());
+        }
         return productResponseDto;
     }
 }
