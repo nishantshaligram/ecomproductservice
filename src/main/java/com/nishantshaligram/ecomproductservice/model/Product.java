@@ -20,7 +20,7 @@ public class Product extends BaseModel {
     private String image;
     @ManyToOne
     @JoinColumn(name = "category_id")
-    private Category Category;
+    private Category category;
     @OneToOne
     private Price price;
 }
