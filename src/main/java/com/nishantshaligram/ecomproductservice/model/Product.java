@@ -1,17 +1,17 @@
 package com.nishantshaligram.ecomproductservice.model;
 
+import jakarta.persistence.Entity;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.OneToOne;
-import lombok.Data;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
-@Data
 @Getter
 @Setter
+@Entity
 @NoArgsConstructor
 @EqualsAndHashCode(callSuper = true)
 public class Product extends BaseModel {
