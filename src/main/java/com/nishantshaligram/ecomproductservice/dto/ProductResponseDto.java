@@ -1,15 +1,17 @@
 package com.nishantshaligram.ecomproductservice.dto;
 
+import java.util.UUID;
+
 import lombok.Getter;
 import lombok.Setter;
 
 @Getter
 @Setter
 public class ProductResponseDto {
-    private String id;
+    private UUID id;
     private String title;
     private String description;
     private String image;
-    private String Category;
-    private double price;
+    private UUID Category;
+    private UUID price;
 }
