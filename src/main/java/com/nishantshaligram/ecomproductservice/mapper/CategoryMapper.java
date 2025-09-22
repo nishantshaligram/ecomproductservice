@@ -14,7 +14,7 @@ public class CategoryMapper {
 
     public static CategoryResponseDto CategoryToCategoryResponseDto( Category category ){
         CategoryResponseDto categoryResponseDto = new CategoryResponseDto();
-        categoryResponseDto.setId(category.getId().toString());
+        categoryResponseDto.setId(category.getId());
         categoryResponseDto.setCategoryName(category.getCategoryName());
         return categoryResponseDto;
     }
