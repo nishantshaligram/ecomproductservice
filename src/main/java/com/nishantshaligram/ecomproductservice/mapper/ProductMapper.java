@@ -3,67 +3,55 @@ package com.nishantshaligram.ecomproductservice.mapper;
 import com.nishantshaligram.ecomproductservice.model.Category;
 import com.nishantshaligram.ecomproductservice.model.Price;
 import com.nishantshaligram.ecomproductservice.model.Product;
-import com.nishantshaligram.ecomproductservice.dto.ProductCreateRequestDto;
+import com.nishantshaligram.ecomproductservice.repository.CategoryRespository;
+import com.nishantshaligram.ecomproductservice.repository.PriceRepository;
+
+import java.lang.foreign.Linker.Option;
+import java.util.Optional;
+
+import com.nishantshaligram.ecomproductservice.dto.ProductRequestDto;
 import com.nishantshaligram.ecomproductservice.dto.ProductResponseDto;
-import com.nishantshaligram.ecomproductservice.dto.ProductUpdateRequestDto;
+import com.nishantshaligram.ecomproductservice.exception.CategoryNotFoundException;
 
 public class ProductMapper {
 
-    public static Product ProductCreateRequestDtoToProduct( ProductCreateRequestDto productRequestDto ){
+    private static CategoryRespository categoryRespository;
+    private static PriceRepository priceRepository;
+
+    public static Product ProductRequestDtoToProduct( ProductRequestDto productRequestDto ){
         Product product = new Product();
         product.setTitle(productRequestDto.getTitle());
         product.setDescription(productRequestDto.getDescription());
         product.setImage(productRequestDto.getImage());
 
-        Category category = new Category();
-        category.setCategoryName(productRequestDto.getCategory());
+        Optional<Category> categoryOptional = categoryRespository.findById(productRequestDto.getCategory());
+        if( ! categoryOptional.isPresent()){
+            throw new CategoryNotFoundException("Category Not found");
+        }
+        Category category = categoryOptional.get();
         product.setCategory(category);
 
         Price price = new Price();
         price.setAmount(productRequestDto.getPrice());
+        priceRepository.save(price);
         product.setPrice(price);
         
-        return product;
-    }
-
-    public static Product ProductUpdateRequestDtoToProduct( Product product, ProductUpdateRequestDto productRequestDto ){
-        if( ! productRequestDto.getTitle().isEmpty() ) {
-            product.setTitle(productRequestDto.getTitle());
-        }
-        if( ! productRequestDto.getDescription().isEmpty() ){
-            product.setDescription(productRequestDto.getDescription());
-        }
-        if( ! productRequestDto.getImage().isEmpty() ) {
-            product.setImage(productRequestDto.getImage());
-        }
-
-        if( ! productRequestDto.getCategory().isEmpty() ) {
-            Category category = new Category();
-            category.setCategoryName(productRequestDto.getCategory());
-            product.setCategory(category);
-        }
-        if( productRequestDto.getPrice() > 0.0 ) {
-            Price price = new Price();
-            price.setAmount(productRequestDto.getPrice());
-            product.setPrice(price);
-        }   
-
         return product;
     }
 
     public static ProductResponseDto ProductToProductResponseDto( Product product ){
         ProductResponseDto productResponseDto = new ProductResponseDto();
         if (product.getId() != null) {
-            productResponseDto.setId(product.getId().toString());
+            productResponseDto.setId(product.getId());
         }
         productResponseDto.setTitle(product.getTitle());
         productResponseDto.setDescription(product.getDescription());
         productResponseDto.setImage(product.getImage());
         if (product.getCategory() != null) {
-            productResponseDto.setCategory(product.getCategory().getCategoryName());
+            productResponseDto.setCategory(product.getCategory().getId());
         }
         if (product.getPrice() != null) {
-            productResponseDto.setPrice(product.getPrice().getAmount());
+            productResponseDto.setPrice(product.getPrice().getId());
         }
         return productResponseDto;
     }
