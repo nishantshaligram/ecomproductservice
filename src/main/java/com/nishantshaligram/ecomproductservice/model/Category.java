@@ -1,14 +1,14 @@
 package com.nishantshaligram.ecomproductservice.model;
 
-import lombok.Data;
+import jakarta.persistence.Entity;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
-@Data
 @Getter
 @Setter
+@Entity
 @NoArgsConstructor
 @EqualsAndHashCode(callSuper = false)
 public class Category extends BaseModel{
